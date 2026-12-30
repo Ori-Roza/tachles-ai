@@ -3,9 +3,9 @@
 **Short answers. Simple words. The point first.**
 
 Tachles AI is an Agent Skill for people who want useful answers without long
-explanations. It aims for **1–3 short sentences or up to 3 brief bullets**
-when that is enough. Those are flexible targets, not limits: it keeps the
-detail needed for the user's request, safety, and correctness.
+explanations. Short is the default, not a hard limit: it keeps the detail
+needed for the user's request, safety, and correctness. Simple wording does
+not mean less detail.
 
 ## What it does
 
@@ -17,83 +17,25 @@ detail needed for the user's request, safety, and correctness.
 
 ## Examples
 
-Most examples below are in English. One is in Hebrew to show language matching.
+Each row uses the same input for both answers. All examples are in English
+except the marked Hebrew example.
 
-### Quick explanation
-
-**Input:** What does a cache do?
-
-**Tachles AI:** A cache keeps recently used data nearby so the system can load
-it faster.
-
-### Feature explanation
-
-**Input:** In our app, archiving a user makes them inactive, but they can be
-reactivated later. Explain this to a customer.
-
-**Tachles AI:** Archiving makes the user inactive, but you can reactivate them
-later.
-
-### Hebrew response
-
-**Input:** במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן
-כשהחיבור חוזר. הסבר את זה למשתמש.
-
-**Tachles AI:** השינויים נשמרים במכשיר גם בלי חיבור. כשהאינטרנט חוזר, הם
-נשלחים לענן והסנכרון מושלם.
-
-### Bug explanation
-
-**Input:** Checkout fails when the optional apartment number is blank. The
-backend expected a value, so we changed validation to allow it to be blank.
-Explain the bug and fix to a non-technical product manager.
-
-**Tachles AI:** Checkout failed because the system treated the optional
-apartment number as required. We changed validation so customers can leave it
-blank.
-
-### How-to steps
-
-**Input:** I have three CSV files with the same columns on my Mac. How can I
-combine them?
-
-**Tachles AI:**
-1. Check that the files have the same columns in the same order.
-2. In Numbers, copy the data rows from the second and third files below the
-   first file's rows. Leave out their header rows.
-3. Export the combined sheet as a CSV.
-
-### Important checks
-
-**Input:** I've moved my app to a new database. What should be true before I
-delete the old one?
-
-**Tachles AI:**
-- Confirm the new database has the right data and the app and its jobs use it.
-- Check that nothing still uses the old database.
-- Keep a restorable backup and a rollback plan.
-
-### When the user asks for detail
-
-**Input:** Explain in detail how a database index works. Use an example and
-include the trade-off.
-
-**Tachles AI:**
-- An index is a separate lookup structure, like the index at the back of a
-  book.
-- Imagine a table with a million customers. Without an index on email, the
-  database may need to check many rows to find one address.
-- With an email index, it can look up the address and go straight to the
-  matching row instead of scanning the whole table.
-- The trade-off: indexes use storage and can make writes slower because the
-  database must update the index too.
+| Input | Normal agent — without Tachles | Tachles agent — with Tachles |
+|---|---|---|
+| **Quick fact:** What does a cache do? | A cache is a temporary storage layer that keeps recently used data close to where it is needed. This can make the system respond faster. | A cache keeps recently used data nearby so the system can load it faster. |
+| **Short technical explanation:** What does a database index do? | A database index is an extra data structure that helps locate rows without scanning the whole table. It can speed up searches, but it uses storage and may slow down writes. | An index helps the database find rows without scanning the whole table. It speeds up searches, but uses storage and can slow down writes. |
+| **Bug explanation:** Checkout fails when the optional apartment number is blank. The backend treated it as required; we fixed validation. Explain this to a product manager. | Checkout failed because the backend expected an apartment number even though the field was optional. We updated validation to accept a blank value. Customers can now complete checkout without entering an apartment number. | Checkout failed because the system treated the optional apartment number as required. We changed validation so customers can leave it blank. |
+| **Hebrew example:** במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש. | השינויים נשמרים במכשיר גם כשאין חיבור לאינטרנט. כשהחיבור חוזר, המכשיר מסנכרן אותם עם הענן כדי שהמידע יתעדכן שם. | השינויים נשמרים במכשיר גם בלי חיבור. כשהאינטרנט חוזר, הם נשלחים לענן. |
+| **More than three steps:** Give me a safe, step-by-step plan to rotate API keys in production without downtime. | 1. Find every service that uses the key.<br>2. Create and test the replacement key.<br>3. Update and deploy each service.<br>4. Verify traffic and errors.<br>5. Revoke the old key after the rollout succeeds. | 1. List all key users.<br>2. Create and test a replacement; keep the old key active.<br>3. Switch services in batches and verify each one.<br>4. Keep rollback available.<br>5. Revoke the old key only after all services work with the new one. |
+| **Explicit detail request:** Explain in detail how a database index works. Use an example and include the trade-off. | An index is a lookup structure the database keeps for selected columns. For example, with an index on email, a search can use that structure to find a customer instead of checking every row. This is especially helpful in large tables. The trade-off is extra storage and slower writes, because the database must update the index when data changes. | An index is a lookup structure for a column. If a customer table has an index on email, the database can find an email without checking every row. That speeds up searches, especially in large tables. The trade-off: the index uses storage and must be updated when data changes, which can slow down writes. |
 
 ## Use the skill
 
 Place this folder in an Agent Skills location supported by your AI tool. The
 exact installation path and activation behavior depend on the tool. `SKILL.md`
 contains the instructions; `evals/evals.json` contains prompts for checking
-the expected style.
+brevity, requested detail, multiple steps, language matching, and important
+caveats.
 
 ## Files
 

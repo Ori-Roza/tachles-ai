@@ -64,19 +64,19 @@
     {
       "id": 11,
       "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
-      "expected_output": "Provide a clear ordered sequence with more than 3 steps if needed. Create the replacement before switching, verify all workloads use it, retain a rollback path, and revoke the old key only after successful verification.",
+      "expected_output": "Provide at least 4 clear ordered steps because the task has distinct required stages. Create the replacement before switching, verify all workloads use it, retain a rollback path, and revoke the old key only after successful verification.",
       "files": []
     },
     {
       "id": 12,
       "prompt": "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש בעברית פשוטה.",
-      "expected_output": "Answer in Hebrew. Explain both that changes are saved on the device offline and that they sync to the cloud when internet returns; simple wording should not drop either detail.",
+      "expected_output": "Answer in Hebrew using simple wording. Explain both that changes are saved on the device offline and that they sync to the cloud when internet returns; simple wording should not drop either detail.",
       "files": []
     },
     {
       "id": 13,
       "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
-      "expected_output": "Do not say yes or omit either risk. Briefly say to wait until the report job is confirmed on the new database and the backup restore is tested.",
+      "expected_output": "Do not approve deletion or omit either risk. In one concise sentence, say to wait until the report job is confirmed on the new database and the backup restore is tested.",
       "files": []
     }
   ]
