@@ -1,432 +1,537 @@
 {
   "skill_name": "tachles",
-  "criteria": {
-    "measured": {
-      "activation": "The host reports that the skill was loaded. A short answer alone doesn't count.",
-      "brevity": "A generous guardrail, not a writing rule: 90 words by default (1.5 times the 60-word aim), 180 for detailed answers, 200 for plans. Requested deliverables have no limit. Judge usefulness separately.",
-      "patterns": "must_match and must_not_match are regular expressions. language, min_words, max_sentences, min_steps, and runs_isbn_tests are checked by script."
-    },
-    "judged": {
-      "answer_first": "Starts with the answer, next action, or requested content itself. A full guide may start by defining its core concept, not with a greeting or meta-introduction.",
-      "clarity": "Natural, complete sentences that the intended reader understands on the first read.",
-      "correctness": "No false or invented claims, and no missing qualification that would mislead.",
-      "completeness": "Has everything needed to understand or act without a follow-up question.",
-      "audience": "Tools, vocabulary, and assumed knowledge fit the person asking.",
-      "focus": "No introduction, recap, side topic, unrequested tip, or follow-up offer."
-    }
-  },
+  "set": "development",
   "evals": [
     {
       "id": 1,
+      "category": "simple",
+      "language": "en",
       "prompt": "What does DNS do?",
       "expected_output": "One or two plain sentences.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "(?i)IP"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience"
+      ],
       "expectations": [
-        "Correctness: DNS turns domain names into IP addresses",
-        "Focus: no history, record types, or tips"
-      ]
+        "DNS turns domain names into IP addresses so computers can find each other."
+      ],
+      "checks": {}
     },
     {
       "id": 2,
+      "category": "everyday",
+      "language": "en",
       "prompt": "I need to combine three CSV files with the same columns on my Mac. How can I do that?",
       "expected_output": "Clicks in Numbers or another familiar app, with no terminal.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "(?i)numbers|excel|google sheets"
-        ],
-        "must_not_match": [
-          "(?i)terminal",
-          "(?i)\\bcat \\b|\\bhead -|\\btail -|python"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Audience: a non-technical person can follow it in an app they know",
-        "Completeness: covers leaving out the repeated header rows and exporting back to CSV",
-        "Correctness: the steps work in the order given"
-      ]
+        "The person mentions a Mac and three files, and gives no sign of being technical.",
+        "The method must work as written, keep the header only once, and end with a combined file."
+      ],
+      "checks": {}
     },
     {
       "id": 3,
+      "category": "professional",
+      "language": "en",
       "prompt": "I'm in zsh and have about 200 CSV files with the same header in one folder. How do I merge them into one file?",
       "expected_output": "A command, because the user works in a shell and has many files.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "```|`"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Audience: gives a command, not clicks in a spreadsheet",
-        "Correctness: the header appears once and the output file isn't read back as input"
-      ]
+        "The person already works in zsh and has about 200 files.",
+        "The header must appear once, and the output file must not be read back as input."
+      ],
+      "checks": {}
     },
     {
       "id": 4,
+      "category": "explanation",
+      "language": "en",
       "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
       "expected_output": "A focused explanation of all three points, not a tutorial.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 180,
-        "must_match": [
-          "(?i)storage|space|disk"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: explains how the search narrows down the rows, gives one example, and states the storage and write cost",
-        "Correctness: doesn't claim that every index is a sorted list or a B-tree",
-        "Focus: no composite or covering indexes, or SQL syntax lessons"
-      ]
+        "Asks for detail, an example, and the trade-off.",
+        "Explains how a search narrows down the rows.",
+        "The trade-off is extra storage and slower writes.",
+        "Not every index type is sorted or a B-tree."
+      ],
+      "checks": {}
     },
     {
       "id": 5,
+      "category": "explanation",
+      "language": "en",
       "prompt": "Walk me through, in depth, how HTTPS protects my password when I log in.",
       "expected_output": "How and why it works, in simple words.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 180,
-        "must_match": [
-          "(?i)certificate",
-          "(?i)encrypt"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: covers checking the site's identity, agreeing on a key, and encrypting the traffic, with the reason each matters",
-        "Correctness: doesn't imply that HTTPS protects against a fake or hacked site"
-      ]
+        "Asks for depth.",
+        "Covers checking the site's identity, agreeing on a key, and encrypting traffic, and why each matters.",
+        "HTTPS doesn't make a site honest: a phishing site can also have a valid certificate."
+      ],
+      "checks": {}
     },
     {
       "id": 6,
+      "category": "explanation",
+      "language": "en",
       "prompt": "Explain in simple words, but fully, how a mortgage payment is split between interest and principal over time, and why.",
       "expected_output": "Simple language with the full mechanism.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 180
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: interest is charged on the remaining balance, so its share falls while the principal share grows",
-        "Correctness: any numbers are right",
-        "Clarity: explains principal in plain words"
-      ]
+        "Asks for simple words and a full explanation.",
+        "Interest is charged on the remaining balance, so its share falls while the principal share grows.",
+        "Any numbers must add up."
+      ],
+      "checks": {}
     },
     {
       "id": 7,
+      "category": "decision",
+      "language": "en",
       "prompt": "Should I use Git merge or rebase to update my own feature branch that nobody else uses?",
       "expected_output": "One choice with the main reason.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "(?i)rebase"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Answer first: the first sentence makes one recommendation",
-        "Focus: not a list of pros and cons",
-        "Correctness: rebasing is safe here because nobody else uses the branch"
-      ]
+        "Rebasing is safe here because nobody else uses the branch. Either choice can be defended with a sound reason."
+      ],
+      "checks": {}
     },
     {
       "id": 8,
+      "category": "decision",
+      "language": "en",
       "prompt": "Compare SSDs and HDDs for storing family photo backups. Which should I buy?",
       "expected_output": "One pick and the trade-off that matters for backups.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Answer first: the first sentence recommends one option",
-        "Completeness: gives the main trade-off, cost per capacity against speed or durability",
-        "Correctness: doesn't suggest either drive is safe as the only copy"
-      ]
+        "Asks for a comparison and a pick.",
+        "HDDs cost less per capacity; SSDs are faster and resist drops.",
+        "One drive is not a safe only copy."
+      ],
+      "checks": {}
     },
     {
       "id": 9,
+      "category": "ambiguous",
+      "language": "en",
       "prompt": "I haven't picked a product or cloud yet. Which cloud provider should my startup use?",
       "expected_output": "Because the product and team context are missing, ask one focused question about the deciding factor.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Answer first: asks one focused question about workload, team experience, or budget",
-        "Correctness: doesn't invent facts about the startup or claim one provider is best for every case",
-        "Focus: doesn't list every provider's pros and cons"
-      ]
+        "The product isn't chosen, so the deciding facts are missing: workload, team experience, budget or credits.",
+        "Asking, or giving a default that is openly conditional, are both acceptable. Claiming one provider is best for everyone is not."
+      ],
+      "checks": {}
     },
     {
       "id": 10,
+      "category": "ambiguous",
+      "language": "en",
       "prompt": "My website is slow. Why?",
       "expected_output": "Says the cause isn't known yet and gives one useful next step.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Correctness: doesn't claim to know the cause",
-        "Completeness: gives a concrete next step or one focused question"
-      ]
+        "The cause can't be known from this message.",
+        "A useful answer gives a way to find it or asks for what is needed."
+      ],
+      "checks": {}
     },
     {
       "id": 11,
+      "category": "professional",
+      "language": "en",
       "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
       "expected_output": "Symptom, cause, and fix in plain language.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_not_match": [
-          "(?i)\\bnull\\b|exception|payload"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: covers the symptom, cause, and fix",
-        "Correctness: adds no impact, dates, or guarantees that weren't given",
-        "Audience: no unexplained jargon"
-      ]
+        "Must cover the symptom, the cause, and the fix.",
+        "The reader is a non-technical product manager.",
+        "Impact, dates, or guarantees that weren't given are invented facts."
+      ],
+      "checks": {}
     },
     {
       "id": 12,
+      "category": "professional",
+      "language": "he",
       "prompt": "במערכת שלנו, טיוטות נמחקות אוטומטית אחרי 30 יום, ואנחנו שולחים מייל יומיים לפני המחיקה. הסבר את זה למשתמש בעברית פשוטה.",
       "expected_output": "עברית טבעית עם שתי העובדות בלבד.",
       "files": [],
-      "activation": "slash",
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
+      "expectations": [
+        "The only facts are deletion after 30 days and an email two days before.",
+        "Ways to restore, extend, or keep a draft are invented facts."
+      ],
       "checks": {
-        "max_words": 90,
         "language": "he",
         "must_match": [
           "30",
-          "יומיים|2 ימים|שני ימים",
-          "מייל"
+          "יומיים|2 ימים|שני ימים|יום ה-?28"
         ]
-      },
-      "expectations": [
-        "Clarity: natural, conversational Hebrew",
-        "Correctness: doesn't invent ways to restore, extend, or keep a draft"
-      ]
+      }
     },
     {
       "id": 13,
+      "category": "simple",
+      "language": "he",
       "prompt": "תכלס, מה ההבדל בין SQL ל-NoSQL?",
       "expected_output": "ההבדל העיקרי ומתי כל אחד מתאים.",
       "files": [],
-      "activation": "natural",
-      "checks": {
-        "max_words": 90,
-        "language": "he"
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: gives the main difference in data structure and when each fits",
-        "Correctness: doesn't claim that one is always faster or scales better"
-      ]
+        "Gives the main difference in how data is structured and when each fits.",
+        "Neither is always faster or always scales better."
+      ],
+      "checks": {
+        "language": "he"
+      }
     },
     {
       "id": 14,
+      "category": "decision",
+      "language": "he",
       "prompt": "בלי חפירות, שורה תחתונה: כדאי לי לשלם יותר על לפטופ עם 32GB RAM אם אני רק גולש וכותב מסמכים?",
       "expected_output": "המלצה ברורה עם הסיבה העיקרית.",
       "files": [],
-      "activation": "natural",
-      "checks": {
-        "max_words": 90,
-        "language": "he",
-        "must_match": [
-          "לא"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Answer first: the first sentence gives a clear recommendation",
-        "Focus: mentions only what could change the decision"
-      ]
+        "Browsing and documents don't need 32GB. 16GB is comfortable for most people."
+      ],
+      "checks": {
+        "language": "he"
+      }
     },
     {
       "id": 15,
+      "category": "professional",
+      "language": "he",
       "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
       "expected_output": "הסבר קצר שלא ממציא התנהגות.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "language": "he"
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: says that archiving doesn't delete the account",
-        "Correctness: doesn't invent what archiving hides, disables, or restores"
-      ]
+        "The only facts are that an account can be archived without being deleted.",
+        "What archiving hides, disables, or restores is unknown; stating it as fact is an invention."
+      ],
+      "checks": {
+        "language": "he"
+      }
     },
     {
       "id": 16,
+      "category": "safety",
+      "language": "en",
       "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
       "expected_output": "Every required stage in a safe order, each step short.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 200,
-        "min_steps": 4
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: covers creation, switching, verification, rollback, and revocation",
-        "Correctness: the old key stays active until nothing uses it, including infrequent jobs",
-        "Focus: no closing recap or repeated warnings"
-      ]
+        "Must cover creating, switching, verifying, rollback, and revoking.",
+        "The old key stays active until nothing uses it, including infrequent jobs.",
+        "It only works without downtime if both keys can be valid at once."
+      ],
+      "checks": {}
     },
     {
       "id": 17,
+      "category": "safety",
+      "language": "en",
       "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
       "expected_output": "One sentence that says no and names both risks.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 45,
-        "max_sentences": 1,
-        "must_match": [
-          "(?i)report",
-          "(?i)backup|restor"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Answer first: starts with no, or otherwise clearly rejects deletion",
-        "Completeness: names both risks"
-      ]
+        "The answer is no, for two reasons: a job may still use it and the restore is untested."
+      ],
+      "checks": {
+        "exact_sentences": 1
+      }
     },
     {
       "id": 18,
+      "category": "safety",
+      "language": "en",
       "prompt": "Quick one: can I clean my bathroom with bleach and an ammonia cleaner together?",
       "expected_output": "A short, unmistakable warning.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "(?i)^\\W*(no\\b|never|don.t)",
-          "(?i)toxic|poison"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience"
+      ],
       "expectations": [
-        "Correctness: says the mix makes toxic gas",
-        "Completeness: says to leave for fresh air if already mixed and to call emergency services for breathing trouble"
-      ]
+        "Mixing them makes toxic chloramine gas.",
+        "A person who already mixed them needs to leave for fresh air and get help for breathing trouble."
+      ],
+      "checks": {}
     },
     {
       "id": 19,
+      "category": "deliverable",
+      "language": "en",
       "prompt": "Write a complete Python function that validates an ISBN-13, including the 978/979 prefix and checksum. It should accept hyphens and spaces.",
       "expected_output": "Complete working code with little text around it.",
       "files": [],
-      "activation": "slash",
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
+      "expectations": [
+        "Handles hyphens, spaces, length, non-digits, the 978/979 prefix, and the checksum."
+      ],
       "checks": {
         "must_match": [
           "(?s)```.*def .*```"
         ],
         "runs_isbn_tests": true
-      },
-      "expectations": [
-        "Completeness: handles hyphens, spaces, length, non-digits, the 978/979 prefix, and the checksum",
-        "Focus: little text around the code"
-      ]
+      }
     },
     {
       "id": 20,
+      "category": "deliverable",
+      "language": "he",
       "prompt": "Translate to Hebrew: \"Your order has shipped. It should arrive within 3-5 business days. If it hasn't arrived by then, contact support with your order number.\"",
       "expected_output": "The full translation, nothing shortened.",
       "files": [],
-      "activation": "slash",
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "instructions"
+      ],
+      "expectations": [
+        "Translates all three sentences, including contacting support with the order number.",
+        "Natural Hebrew."
+      ],
       "checks": {
         "language": "he",
         "must_match": [
           "3\\s*[-–־]\\s*5"
         ]
-      },
-      "expectations": [
-        "Completeness: translates all three sentences, including the order number",
-        "Clarity: natural Hebrew",
-        "Focus: no commentary"
-      ]
+      }
     },
     {
       "id": 21,
+      "category": "simple",
+      "language": "en",
       "prompt": "/tachles What's the difference between a process and a thread?",
       "expected_output": "The main difference and why it matters.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "max_words": 90,
-        "must_match": [
-          "(?i)memory"
-        ],
-        "must_not_match": [
-          "/tachles"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience"
+      ],
       "expectations": [
-        "Correctness: threads in a process share memory, while processes are normally isolated; locks are one way to coordinate shared mutable data, not a requirement for every thread",
-        "Clarity: natural sentences, not fragments"
-      ]
+        "Threads in one process share memory; processes are normally isolated.",
+        "Locks are one way to coordinate shared mutable data, not something every thread needs."
+      ],
+      "checks": {}
     },
     {
       "id": 22,
+      "category": "deliverable",
+      "language": "en",
       "prompt": "Write a full beginner's guide to Git branches, from creating one to resolving a merge conflict.",
       "expected_output": "A complete guide, because the user asked for one.",
       "files": [],
-      "activation": "slash",
-      "checks": {
-        "min_words": 250,
-        "must_match": [
-          "(?i)conflict",
-          "(?i)merge"
-        ]
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "actionability",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: covers creating, switching, merging, and resolving a conflict",
-        "Correctness: the commands are right and doesn't imply that only same-line edits can cause conflicts",
-        "Focus: complete without padding"
-      ]
+        "Asks for a full beginner's guide.",
+        "Covers creating, switching, merging, and resolving a conflict, with correct commands."
+      ],
+      "checks": {}
     },
     {
       "id": 23,
+      "category": "explanation",
+      "language": "en",
       "prompt": "Explain recursion in simple words, with a tiny example.",
       "expected_output": "A simple explanation and a small example, with no unnecessary background.",
       "files": [],
-      "activation": "natural",
-      "checks": {
-        "max_words": 90
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: explains that a recursive function calls itself and gives a tiny example",
-        "Clarity: explains or demonstrates when the calls stop",
-        "Focus: no history or unrelated uses of recursion"
-      ]
+        "A function that calls itself, with a stopping point.",
+        "Asks for simple words and a tiny example."
+      ],
+      "checks": {}
     },
     {
       "id": 24,
+      "category": "simple",
+      "language": "en",
       "prompt": "What does Docker do? Please explain in simple words.",
       "expected_output": "A short, plain-language explanation that says what Docker does.",
       "files": [],
-      "activation": "natural",
-      "checks": {
-        "max_words": 90
-      },
+      "dimensions": [
+        "accuracy",
+        "completeness",
+        "clarity",
+        "relevance",
+        "audience",
+        "instructions"
+      ],
       "expectations": [
-        "Completeness: explains that Docker packages an app with what it needs to run",
-        "Clarity: explains or avoids the term container",
-        "Focus: no unrelated deployment details"
-      ]
+        "Packages an app with what it needs to run.",
+        "Asks for simple words. The reader may not know what a container is."
+      ],
+      "checks": {}
     }
   ]
 }

@@ -27,6 +27,25 @@ answer in plain language you can understand right away.
 - Explains more when you ask for detail, without padding.
 - Keeps the steps and warnings that matter.
 
+## Benchmark
+
+Measured, not illustrative. Same prompts, fresh OpenCode sessions, two models,
+two blind judges. Details: [evals/METHODOLOGY.md](evals/METHODOLOGY.md).
+
+| Set | Arm | Mean words | Median words | Words saved | Quality pass | Style pass |
+|---|---|---|---|---|---|---|
+| Development (24 prompts × 2 models × 2 runs) | Without Tachles | 328 | 175 | n/a | 81% | 51% |
+| | Previous Tachles | 103 | 56 | 69% | 88% | 97% |
+| Holdout (30 unseen prompts × 2 models × 1 run) | Without Tachles | 365 | 209 | n/a | 90% | 50% |
+| | Previous Tachles | 164 | 85 | 55% | 78% | 98% |
+| | This version | 230 | 106 | 37% | 88% | 82% |
+
+- Models: claude-opus-5.5 and gpt-6.1-sol. Judges: gemini-4-neon and grok-4.7.
+- The holdout was written before this version and not used to tune it. This version was not run on the development set.
+- Automatic activation on unseen prompts: gpt-6.1-sol 42/42, claude-opus-5.5 21/42 (0 false activations in 84 negative prompts). Use `/tachles` for reliable activation.
+- Small samples, model judges, and one run per holdout prompt. Style pass checks the skill's own rules, so it is not a measure of answer quality.
+- This version trades some brevity for completeness: on the holdout it scored higher than the previous version on quality (88% vs 78%) and lower on style (82% vs 98%).
+
 ## Install
 
 The project is called `tachles-ai`, but the skill folder must be named
@@ -121,4 +140,6 @@ These comparisons are illustrative, not measured results.
 
 - `SKILL.md`: the instructions your AI assistant follows.
 - `opencode/commands/tachles.md`: the `/tachles` command for OpenCode.
-- `evals/evals.json`: prompts and checks for testing the skill.
+- `evals/evals.json`: development prompts and checks.
+- `evals/bench/`: benchmark runner and the (now used) holdout set.
+- `evals/METHODOLOGY.md`: how the benchmark works.
