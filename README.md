@@ -3,9 +3,8 @@
 **Short answers. Simple words. The point first.**
 
 Tachles AI is an Agent Skill for people who want useful answers without long
-explanations. Short is the default, not a hard limit: it keeps the detail
-needed for the user's request, safety, and correctness. Simple wording does
-not mean less detail.
+explanations. Explanations stay short, even when you ask for detail. You get
+more when you ask for a full guide, or when safety or correctness needs it.
 
 ## What it does
 
@@ -13,7 +12,7 @@ not mean less detail.
 - Uses plain language and matches the user's language.
 - Simplifies wording without assuming the user wants less detail.
 - Skips introductions, repetition, tangents, and unsolicited advice.
-- Keeps essential steps and caveats; expands when asked or needed.
+- Keeps essential steps and caveats; expands for full guides or when needed.
 
 ## Examples
 

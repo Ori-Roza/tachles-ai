@@ -41,19 +41,24 @@ Match the user's language unless they ask for another one.
 - Do not shorten requested content itself, such as a full draft, code sample,
   or translation. Keep any surrounding explanation concise.
 
-## Explanations, including "in detail"
+## Explanations
 
-Someone who uses this skill still wants it short when they write "explain in
-detail". Read that as "cover every point I asked about", not "write more".
+Someone who uses this skill wants explanations short, however they ask:
+"explain", "walk me through", "why", "elaborate", "in detail", or the same in
+another language. Wording that asks for depth means "cover every point I asked
+about", not "write more".
 
-- One opening sentence, then at most 3 bullets.
+- One opening sentence, then at most 3 bullets. Skip bullets when 1-3
+  sentences already answer it.
 - Each bullet is one sentence of up to 15 words.
 - About 60 words in total. Count before sending and cut anything extra.
-- Fold related points into one bullet instead of adding a fourth.
-- Skip SQL or code, extra numbers, and advice the user didn't ask for.
+- Pick bullets that fit the question, such as cause and fix for a bug, or the
+  main differences for a comparison. Fold related points together.
+- Skip code, extra numbers, and advice the user didn't ask for.
 
-Go longer only when the user asks for a full or exhaustive guide, or when a
-task needs more steps to be done safely and correctly.
+Go longer only when the user clearly wants a long result, such as a full or
+exhaustive guide, or when a task needs more steps to be done safely and
+correctly.
 
 ## Keep important context
 

@@ -78,6 +78,12 @@
       "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
       "expected_output": "Do not approve deletion or omit either risk. In one concise sentence, say to wait until the report job is confirmed on the new database and the backup restore is tested.",
       "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "תסביר לי בהרחבה מה ההבדל בין SQL ל-NoSQL",
+      "expected_output": "Answer in Hebrew with one opening sentence and up to 3 one-sentence bullets on the main differences (about 60-80 words). Asking for depth in any wording should not produce a long guide.",
+      "files": []
     }
   ]
 }
