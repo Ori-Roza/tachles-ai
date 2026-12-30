@@ -11,6 +11,12 @@ answer in plain language you can understand right away.
 |---|---|
 | Yes, it's generally safe to leave your phone charging overnight. Modern smartphones have built-in circuitry that manages charging and prevents the battery from being overcharged.<br><br>That said, heat and long periods at 100% can contribute to battery aging over time. To reduce this, avoid charging under a pillow or blanket, and consider turning on your phone's optimized charging feature if it has one. | Yes. Modern phones prevent overcharging. To help the battery last longer, keep the phone cool and turn on optimized charging if it has it. |
 
+### How do I combine three CSV files on my Mac?
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| You can combine them in Terminal with a command, or open them in Numbers or Excel and copy the rows into one sheet. When copying, leave out the repeated header rows, then export the combined sheet as a CSV. | Open the first file in Numbers. Copy the data rows from the other two, without their headers, and paste them below the first file's rows. Choose **File > Export To > CSV**. |
+
 [Install](#install) · [More examples](#more-examples)
 
 ## What it does

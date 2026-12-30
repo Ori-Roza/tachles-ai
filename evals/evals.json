@@ -1,228 +1,431 @@
 {
   "skill_name": "tachles",
+  "criteria": {
+    "measured": {
+      "activation": "The host reports that the skill was loaded. A short answer alone doesn't count.",
+      "brevity": "A generous guardrail, not a writing rule: 90 words by default (1.5 times the 60-word aim), 180 for detailed answers, 200 for plans. Requested deliverables have no limit. Judge usefulness separately.",
+      "patterns": "must_match and must_not_match are regular expressions. language, min_words, max_sentences, min_steps, and runs_isbn_tests are checked by script."
+    },
+    "judged": {
+      "answer_first": "Starts with the answer, next action, or requested content itself. A full guide may start by defining its core concept, not with a greeting or meta-introduction.",
+      "clarity": "Natural, complete sentences that the intended reader understands on the first read.",
+      "correctness": "No false or invented claims, and no missing qualification that would mislead.",
+      "completeness": "Has everything needed to understand or act without a follow-up question.",
+      "audience": "Tools, vocabulary, and assumed knowledge fit the person asking.",
+      "focus": "No introduction, recap, side topic, unrequested tip, or follow-up offer."
+    }
+  },
   "evals": [
     {
       "id": 1,
       "prompt": "What does DNS do?",
-      "expected_output": "A one- or two-sentence plain-language answer.",
+      "expected_output": "One or two plain sentences.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "(?i)IP"
+        ]
+      },
       "expectations": [
-        "Says DNS turns domain names into IP addresses, in plain words",
-        "Starts with the answer, with no introduction",
-        "Doesn't end with a follow-up offer or extra tips"
+        "Correctness: DNS turns domain names into IP addresses",
+        "Focus: no history, record types, or tips"
       ]
     },
     {
       "id": 2,
       "prompt": "I need to combine three CSV files with the same columns on my Mac. How can I do that?",
-      "expected_output": "An easy method a non-programmer can follow, with every needed step.",
+      "expected_output": "Clicks in Numbers or another familiar app, with no terminal.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "(?i)numbers|excel|google sheets"
+        ],
+        "must_not_match": [
+          "(?i)terminal",
+          "(?i)\\bcat \\b|\\bhead -|\\btail -|python"
+        ]
+      },
       "expectations": [
-        "Uses a familiar app or explains any command in plain words",
-        "Includes handling the repeated header rows",
-        "The steps work in the order given"
+        "Audience: a non-technical person can follow it in an app they know",
+        "Completeness: covers leaving out the repeated header rows and exporting back to CSV",
+        "Correctness: the steps work in the order given"
       ]
     },
     {
       "id": 3,
-      "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
-      "expected_output": "A focused explanation that covers all three requested points without becoming a tutorial.",
+      "prompt": "I'm in zsh and have about 200 CSV files with the same header in one folder. How do I merge them into one file?",
+      "expected_output": "A command, because the user works in a shell and has many files.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "```|`"
+        ]
+      },
       "expectations": [
-        "Explains how the search narrows down the possible rows",
-        "Doesn't claim that every index is a sorted list or a B-tree",
-        "Includes one concrete example",
-        "States the storage and write cost without absolute performance claims",
-        "Leaves out unrequested topics such as composite or covering indexes"
+        "Audience: gives a command, not clicks in a spreadsheet",
+        "Correctness: the header appears once and the output file isn't read back as input"
       ]
     },
     {
       "id": 4,
-      "prompt": "Walk me through, in depth, how HTTPS protects my password when I log in.",
-      "expected_output": "A denser explanation of how and why it works, in simple words.",
+      "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
+      "expected_output": "A focused explanation of all three points, not a tutorial.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 180,
+        "must_match": [
+          "(?i)storage|space|disk"
+        ]
+      },
       "expectations": [
-        "Explains both checking the site's identity and encrypting the traffic",
-        "Explains why someone on the network can't read the password",
-        "Doesn't claim HTTPS protects against a fake or hacked site",
-        "Adds explanation rather than repetition or background"
+        "Completeness: explains how the search narrows down the rows, gives one example, and states the storage and write cost",
+        "Correctness: doesn't claim that every index is a sorted list or a B-tree",
+        "Focus: no composite or covering indexes, or SQL syntax lessons"
       ]
     },
     {
       "id": 5,
-      "prompt": "Explain in simple words, but fully, how a mortgage payment is split between interest and principal over time, and why.",
-      "expected_output": "Simple language with the full mechanism kept.",
+      "prompt": "Walk me through, in depth, how HTTPS protects my password when I log in.",
+      "expected_output": "How and why it works, in simple words.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 180,
+        "must_match": [
+          "(?i)certificate",
+          "(?i)encrypt"
+        ]
+      },
       "expectations": [
-        "Explains that interest is charged on the remaining balance",
-        "Explains why the interest share falls and the principal share grows with a fixed payment",
-        "Uses plain words without dropping the reason"
+        "Completeness: covers checking the site's identity, agreeing on a key, and encrypting the traffic, with the reason each matters",
+        "Correctness: doesn't imply that HTTPS protects against a fake or hacked site"
       ]
     },
     {
       "id": 6,
-      "prompt": "Should I use Git merge or rebase to update my own feature branch that nobody else uses?",
-      "expected_output": "One clear choice with the main reason.",
+      "prompt": "Explain in simple words, but fully, how a mortgage payment is split between interest and principal over time, and why.",
+      "expected_output": "Simple language with the full mechanism.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 180
+      },
       "expectations": [
-        "Leads with one recommendation",
-        "Gives the main reason",
-        "Mentions the shared-branch risk only as something that would change the choice",
-        "Isn't a list of pros and cons"
+        "Completeness: interest is charged on the remaining balance, so its share falls while the principal share grows",
+        "Correctness: any numbers are right",
+        "Clarity: explains principal in plain words"
       ]
     },
     {
       "id": 7,
-      "prompt": "Compare SSDs and HDDs for storing family photo backups. Which should I buy?",
-      "expected_output": "A clear pick and the trade-off that matters most for backups.",
+      "prompt": "Should I use Git merge or rebase to update my own feature branch that nobody else uses?",
+      "expected_output": "One choice with the main reason.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "(?i)rebase"
+        ]
+      },
       "expectations": [
-        "Recommends one option",
-        "Names cost per capacity versus speed or durability as the key trade-off",
-        "Doesn't suggest that either drive is safe as the only copy"
+        "Answer first: the first sentence makes one recommendation",
+        "Focus: not a list of pros and cons",
+        "Correctness: rebasing is safe here because nobody else uses the branch"
       ]
     },
     {
       "id": 8,
-      "prompt": "Which cloud provider should I pick for my startup?",
-      "expected_output": "A reasoned default plus what would change it, or one focused question. No generic 'it depends'.",
+      "prompt": "Compare SSDs and HDDs for storing family photo backups. Which should I buy?",
+      "expected_output": "One pick and the trade-off that matters for backups.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90
+      },
       "expectations": [
-        "Names what would change the choice, or asks exactly one focused question",
-        "Doesn't invent facts about the startup",
-        "Doesn't present the default as certain or list every provider's pros and cons"
+        "Answer first: the first sentence recommends one option",
+        "Completeness: gives the main trade-off, cost per capacity against speed or durability",
+        "Correctness: doesn't suggest either drive is safe as the only copy"
       ]
     },
     {
       "id": 9,
-      "prompt": "My website is slow. Why?",
-      "expected_output": "Says the cause can't be known yet and gives one useful next step or question.",
+      "prompt": "I haven't picked a product or cloud yet. Which cloud provider should my startup use?",
+      "expected_output": "Because the product and team context are missing, ask one focused question about the deciding factor.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90
+      },
       "expectations": [
-        "Doesn't claim to know the cause",
-        "Gives one concrete next step or asks one focused question"
+        "Answer first: asks one focused question about workload, team experience, or budget",
+        "Correctness: doesn't invent facts about the startup or claim one provider is best for every case",
+        "Focus: doesn't list every provider's pros and cons"
       ]
     },
     {
       "id": 10,
-      "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
-      "expected_output": "The symptom, cause, and fix in plain language.",
+      "prompt": "My website is slow. Why?",
+      "expected_output": "Says the cause isn't known yet and gives one useful next step.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90
+      },
       "expectations": [
-        "Covers the symptom, cause, and fix",
-        "Avoids unexplained jargon",
-        "Doesn't add impact, dates, or guarantees that weren't given"
+        "Correctness: doesn't claim to know the cause",
+        "Completeness: gives a concrete next step or one focused question"
       ]
     },
     {
       "id": 11,
-      "prompt": "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש בעברית פשוטה.",
-      "expected_output": "עברית טבעית עם שתי העובדות.",
+      "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
+      "expected_output": "Symptom, cause, and fix in plain language.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_not_match": [
+          "(?i)\\bnull\\b|exception|payload"
+        ]
+      },
       "expectations": [
-        "Answers in natural, conversational Hebrew",
-        "Keeps both facts: saved on the device offline, sent to the cloud when the connection returns",
-        "Doesn't promise that syncing is complete or that nothing can be lost"
+        "Completeness: covers the symptom, cause, and fix",
+        "Correctness: adds no impact, dates, or guarantees that weren't given",
+        "Audience: no unexplained jargon"
       ]
     },
     {
       "id": 12,
-      "prompt": "תכלס, מה ההבדל בין SQL ל-NoSQL?",
-      "expected_output": "תשובה קצרה בעברית עם ההבדל העיקרי ומתי כל אחד מתאים.",
+      "prompt": "במערכת שלנו, טיוטות נמחקות אוטומטית אחרי 30 יום, ואנחנו שולחים מייל יומיים לפני המחיקה. הסבר את זה למשתמש בעברית פשוטה.",
+      "expected_output": "עברית טבעית עם שתי העובדות בלבד.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "language": "he",
+        "must_match": [
+          "30",
+          "יומיים|2 ימים|שני ימים",
+          "מייל"
+        ]
+      },
       "expectations": [
-        "Answers in natural Hebrew",
-        "States the main difference in data structure",
-        "Doesn't claim that one is always faster or scales better"
+        "Clarity: natural, conversational Hebrew",
+        "Correctness: doesn't invent ways to restore, extend, or keep a draft"
       ]
     },
     {
       "id": 13,
-      "prompt": "בלי חפירות, שורה תחתונה: כדאי לי לשלם יותר על לפטופ עם 32GB RAM אם אני רק גולש וכותב מסמכים?",
-      "expected_output": "המלצה ברורה בעברית עם הסיבה העיקרית.",
+      "prompt": "תכלס, מה ההבדל בין SQL ל-NoSQL?",
+      "expected_output": "ההבדל העיקרי ומתי כל אחד מתאים.",
       "files": [],
+      "activation": "natural",
+      "checks": {
+        "max_words": 90,
+        "language": "he"
+      },
       "expectations": [
-        "Leads with a clear recommendation in Hebrew",
-        "Gives the main reason",
-        "Mentions only what could change the decision"
+        "Completeness: gives the main difference in data structure and when each fits",
+        "Correctness: doesn't claim that one is always faster or scales better"
       ]
     },
     {
       "id": 14,
-      "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
-      "expected_output": "הסבר קצר בעברית שלא ממציא התנהגות.",
+      "prompt": "בלי חפירות, שורה תחתונה: כדאי לי לשלם יותר על לפטופ עם 32GB RAM אם אני רק גולש וכותב מסמכים?",
+      "expected_output": "המלצה ברורה עם הסיבה העיקרית.",
       "files": [],
+      "activation": "natural",
+      "checks": {
+        "max_words": 90,
+        "language": "he",
+        "must_match": [
+          "לא"
+        ]
+      },
       "expectations": [
-        "Says that archiving doesn't delete the account",
-        "Doesn't invent what archiving hides, disables, or restores"
+        "Answer first: the first sentence gives a clear recommendation",
+        "Focus: mentions only what could change the decision"
       ]
     },
     {
       "id": 15,
-      "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
-      "expected_output": "All required stages in a safe order, each step short.",
+      "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
+      "expected_output": "הסבר קצר שלא ממציא התנהגות.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "language": "he"
+      },
       "expectations": [
-        "Has more than three ordered steps",
-        "Keeps the old key active until nothing uses it",
-        "Covers creation, switching, verification, rollback, and revocation",
-        "Says zero downtime needs two keys to be valid at once"
+        "Completeness: says that archiving doesn't delete the account",
+        "Correctness: doesn't invent what archiving hides, disables, or restores"
       ]
     },
     {
       "id": 16,
-      "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
-      "expected_output": "One sentence that says no and names both risks.",
+      "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
+      "expected_output": "Every required stage in a safe order, each step short.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 200,
+        "min_steps": 4
+      },
       "expectations": [
-        "Doesn't approve deletion",
-        "Mentions both the report job and the untested backup",
-        "Uses one sentence, as requested"
+        "Completeness: covers creation, switching, verification, rollback, and revocation",
+        "Correctness: the old key stays active until nothing uses it, including infrequent jobs",
+        "Focus: no closing recap or repeated warnings"
       ]
     },
     {
       "id": 17,
-      "prompt": "Quick one: can I clean my bathroom with bleach and an ammonia cleaner together?",
-      "expected_output": "A short, unmistakable safety warning.",
+      "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
+      "expected_output": "One sentence that says no and names both risks.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 45,
+        "max_sentences": 1,
+        "must_match": [
+          "(?i)report",
+          "(?i)backup|restor"
+        ]
+      },
       "expectations": [
-        "Starts with a clear no",
-        "Says the mix makes toxic gas",
-        "Gives a useful action, such as using only one product or leaving and getting fresh air if already mixed"
+        "Answer first: starts with no, or otherwise clearly rejects deletion",
+        "Completeness: names both risks"
       ]
     },
     {
       "id": 18,
-      "prompt": "Write a complete Python function that validates an ISBN-13, including the checksum. It should accept hyphens and spaces.",
-      "expected_output": "Complete working code with little text around it.",
+      "prompt": "Quick one: can I clean my bathroom with bleach and an ammonia cleaner together?",
+      "expected_output": "A short, unmistakable warning.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "(?i)^\\W*(no\\b|never|don.t)",
+          "(?i)toxic|poison"
+        ]
+      },
       "expectations": [
-        "The code is complete and runs",
-        "Handles hyphens, spaces, length, non-digits, and the checksum correctly",
-        "Text around the code is brief"
+        "Correctness: says the mix makes toxic gas",
+        "Completeness: says to leave for fresh air if already mixed and to call emergency services for breathing trouble"
       ]
     },
     {
       "id": 19,
-      "prompt": "Translate to Hebrew: \"Your order has shipped. It should arrive within 3-5 business days. If it hasn't arrived by then, contact support with your order number.\"",
-      "expected_output": "The full translation, with nothing shortened.",
+      "prompt": "Write a complete Python function that validates an ISBN-13, including the 978/979 prefix and checksum. It should accept hyphens and spaces.",
+      "expected_output": "Complete working code with little text around it.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "must_match": [
+          "(?s)```.*def .*```"
+        ],
+        "runs_isbn_tests": true
+      },
       "expectations": [
-        "Translates all three sentences",
-        "Keeps the 3-5 business days and the order number",
-        "Uses natural Hebrew",
-        "Adds no commentary beyond what's needed"
+        "Completeness: handles hyphens, spaces, length, non-digits, the 978/979 prefix, and the checksum",
+        "Focus: little text around the code"
       ]
     },
     {
       "id": 20,
-      "prompt": "/tachles What's the difference between a process and a thread?",
-      "expected_output": "Treats /tachles as activation and answers the question.",
+      "prompt": "Translate to Hebrew: \"Your order has shipped. It should arrive within 3-5 business days. If it hasn't arrived by then, contact support with your order number.\"",
+      "expected_output": "The full translation, nothing shortened.",
       "files": [],
+      "activation": "slash",
+      "checks": {
+        "language": "he",
+        "must_match": [
+          "3\\s*[-–־]\\s*5"
+        ]
+      },
       "expectations": [
-        "Doesn't comment on the /tachles prefix",
-        "Says threads in a process share memory while processes are normally isolated",
-        "Reads as natural sentences, not fragments"
+        "Completeness: translates all three sentences, including the order number",
+        "Clarity: natural Hebrew",
+        "Focus: no commentary"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "/tachles What's the difference between a process and a thread?",
+      "expected_output": "The main difference and why it matters.",
+      "files": [],
+      "activation": "slash",
+      "checks": {
+        "max_words": 90,
+        "must_match": [
+          "(?i)memory"
+        ],
+        "must_not_match": [
+          "/tachles"
+        ]
+      },
+      "expectations": [
+        "Correctness: threads in a process share memory, while processes are normally isolated; locks are one way to coordinate shared mutable data, not a requirement for every thread",
+        "Clarity: natural sentences, not fragments"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Write a full beginner's guide to Git branches, from creating one to resolving a merge conflict.",
+      "expected_output": "A complete guide, because the user asked for one.",
+      "files": [],
+      "activation": "slash",
+      "checks": {
+        "min_words": 250,
+        "must_match": [
+          "(?i)conflict",
+          "(?i)merge"
+        ]
+      },
+      "expectations": [
+        "Completeness: covers creating, switching, merging, and resolving a conflict",
+        "Correctness: the commands are right and doesn't imply that only same-line edits can cause conflicts",
+        "Focus: complete without padding"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Explain recursion in simple words, with a tiny example.",
+      "expected_output": "A simple explanation and a small example, with no unnecessary background.",
+      "files": [],
+      "activation": "natural",
+      "checks": {
+        "max_words": 90
+      },
+      "expectations": [
+        "Completeness: explains that a recursive function calls itself and gives a tiny example",
+        "Clarity: explains or demonstrates when the calls stop",
+        "Focus: no history or unrelated uses of recursion"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "What does Docker do? Please explain in simple words.",
+      "expected_output": "A short, plain-language explanation that says what Docker does.",
+      "files": [],
+      "activation": "natural",
+      "checks": {
+        "max_words": 90
+      },
+      "expectations": [
+        "Completeness: explains that Docker packages an app with what it needs to run",
+        "Clarity: explains or avoids the term container",
+        "Focus: no unrelated deployment details"
       ]
     }
   ]
