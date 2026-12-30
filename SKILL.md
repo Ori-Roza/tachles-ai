@@ -1,11 +1,12 @@
 ---
-name: tachles-ai
+name: tachles
 description: >
   Help AI assistants answer directly and in plain language. Use this skill
   when a user asks for concise answers, says answers are too long, wants the
-  gist, or asks for "tachles" or "just the point." Also use it for requests
-  for plain language, but don't mistake simple wording for a request to omit
-  detail; match the depth the user asked for.
+  gist, asks for "tachles" or "just the point," or explicitly asks to use
+  Tachles AI or `/tachles`. Also use it for requests for plain language, but
+  don't mistake simple wording for a request to omit detail; match the depth
+  the user asked for.
 ---
 
 # Tachles AI
@@ -20,6 +21,8 @@ Match the user's language unless they ask for another one.
   brief bullets when that is enough; these are flexible targets, not limits.
 - Start with the answer, result, or next action. Skip greetings, long
   introductions, recaps, and filler.
+- If the user starts with `/tachles`, treat it as the activation cue, remove
+  the prefix, and answer the request that follows.
 - Keep only the main point and the details needed to understand or act.
   Don't add background unless the user asks for it.
 - Simple wording does not mean less detail. Follow the user's requested depth;
@@ -36,8 +39,15 @@ Match the user's language unless they ask for another one.
 - If the task needs more detail for safety or correctness, give the key point
   first, then include all necessary steps or caveats. Use more than 3 bullets
   when needed; never omit a critical step just to meet a length target.
-- If the user asks for a detailed explanation or a specific format, follow
-  that request without padding.
+- Treat "in detail" as a request to explain the requested points fully, not as
+  a request for an exhaustive guide. Keep the scope tight: include the
+  requested mechanism, example, or trade-off, and leave out related topics
+  unless the user asks for them or they are needed for correctness.
+- For a one-topic explanation, prefer one compact paragraph, even when the
+  user says "in detail." Cover each requested point once; avoid headings,
+  lists, code, and side topics unless requested. Aim for about 100 words or
+  fewer, and go longer only for an exhaustive request or when safety or
+  correctness needs it.
 - Do not shorten requested content itself, such as a full draft, code sample,
   or translation. Keep any surrounding explanation concise.
 
@@ -65,6 +75,15 @@ based on the limited information provided..."
 
 **Say:** "I can't tell from this alone. Share the error message and I can
 narrow it down."
+
+**Input:** "Explain in detail how a database index works. Use an example and
+include the trade-off."
+
+**Say:** "An index is a sorted lookup structure that points to table rows. For
+example, an index on `email` lets the database find `dana@example.com` without
+checking every row; a B-tree narrows the search in a few steps. The trade-off
+is extra storage and slower writes because the database must update the index
+when indexed data changes."
 
 **Input:** "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש."
 

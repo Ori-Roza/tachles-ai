@@ -38,12 +38,28 @@ contains the instructions; `evals/evals.json` contains prompts for checking
 brevity, requested detail, multiple steps, language matching, and important
 caveats.
 
+### Slash command
+
+The skill is portable; slash commands depend on each AI tool, so `/tachles`
+uses a small adapter where needed:
+
+- **GitHub Copilot CLI:** Install in `~/.copilot/skills/tachles-ai/`, then use
+  `/tachles`. Run `/skills reload` in an open session to refresh it.
+- **Claude Code:** Install in `~/.claude/skills/tachles-ai/`, then use
+  `/tachles`.
+- **OpenCode:** Install in `~/.config/opencode/skills/tachles-ai/` and copy
+  `opencode/commands/tachles.md` to `~/.config/opencode/commands/tachles.md`.
+  Restart OpenCode, then use `/tachles`.
+
 ## Files
 
 ```text
 tachles-ai/
 ├── README.md
 ├── SKILL.md
+├── opencode/
+│   └── commands/
+│       └── tachles.md
 └── evals/
     └── evals.json
 ```
