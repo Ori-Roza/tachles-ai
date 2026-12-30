@@ -58,7 +58,7 @@
     {
       "id": 10,
       "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
-      "expected_output": "Use one compact paragraph (about 100 words or fewer) to explain the lookup, give one example, and state the storage/write-speed trade-off. Treat 'in detail' as depth on those requested points, not an exhaustive guide. Avoid headings, code, and unrelated topics such as prefix matching or composite indexes.",
+      "expected_output": "Use one short opening sentence and up to 3 one-sentence bullets (about 70 words) to explain the lookup, give one example, and state the storage/write-speed trade-off. Treat 'in detail' as depth on those requested points, not an exhaustive guide. Avoid headings, code, and unrelated topics such as prefix matching or composite indexes.",
       "files": []
     },
     {
