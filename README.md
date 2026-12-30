@@ -2,63 +2,117 @@
 
 **Short answers. Simple words. The point first.**
 
-Tachles AI is an Agent Skill for people who want useful answers without long
-explanations. Explanations stay short, even when you ask for detail. You get
-more when you ask for a full guide, or when safety or correctness needs it.
+Tachles AI is an Agent Skill for impatient people. It makes your AI assistant
+answer in plain language you can understand right away.
+
+### Can I leave my phone charging overnight?
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| Yes, it's generally safe to leave your phone charging overnight. Modern smartphones have built-in circuitry that manages charging and prevents the battery from being overcharged.<br><br>That said, heat and long periods at 100% can contribute to battery aging over time. To reduce this, avoid charging under a pillow or blanket, and consider turning on your phone's optimized charging feature if it has one. | Yes. Modern phones prevent overcharging. To help the battery last longer, keep the phone cool and turn on optimized charging if it has it. |
+
+[Install](#install) · [More examples](#more-examples)
 
 ## What it does
 
-- Leads with the answer or next action.
-- Uses plain language and matches the user's language.
-- Simplifies wording without assuming the user wants less detail.
-- Skips introductions, repetition, tangents, and unsolicited advice.
-- Keeps essential steps and caveats; expands for full guides or when needed.
+- Starts with the answer.
+- Uses simple words and natural sentences, in your language.
+- Makes a clear recommendation when you ask for one.
+- Explains more when you ask for detail, without padding.
+- Keeps the steps and warnings that matter.
 
-## Examples
+## Install
 
-Each row uses the same input for both answers. All examples are in English
-except the marked Hebrew example. Long normal-agent answers are shown as
-excerpts; `…` marks omitted text.
+The project is called `tachles-ai`, but the skill folder must be named
+`tachles` to match the skill's name. These commands install it for your user.
 
-| Input | Normal agent — without Tachles | Tachles agent — with Tachles |
-|---|---|---|
-| **Quick fact:** What does a cache do? | **Excerpt:** A cache keeps copies of data that are expensive to get, such as database queries, API responses, or computed results, in fast storage. When the same data is requested again, it's served from the cache, so the slow source isn't hit again. That cuts latency and load.<br><br>Trade-offs include stale data and memory use; a TTL or eviction policy can help. … | A cache stores frequently used data so the system can return it faster. It uses memory and can serve outdated data unless it's refreshed or expires. |
-| **Short technical explanation:** What does a database index do? | **Excerpt:** A database index is a separate data structure that maps column values to row locations. With it, the database can find matching rows without scanning the whole table.<br><br>Most indexes are B-trees, so lookups take O(log n) instead of O(n). Indexes also speed up common `WHERE`, `JOIN`, and `ORDER BY` queries, but use storage and slow writes. … | An index helps the database find matching rows without scanning the whole table. It speeds up searches, but uses storage and can slow down writes. |
-| **Bug explanation:** Checkout fails when the optional apartment number is blank. The backend treated it as required; we fixed validation. Explain this to a product manager. | Checkout failed because the backend expected an apartment number even though the field was optional. We updated validation to accept a blank value. Customers can now complete checkout without entering an apartment number. | Checkout failed because the system treated the optional apartment number as required. We changed validation so customers can leave it blank. |
-| **Hebrew example:** במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש. | השינויים נשמרים במכשיר גם כשאין חיבור לאינטרנט. כשהחיבור חוזר, המכשיר מסנכרן אותם עם הענן כדי שהמידע יתעדכן שם. | השינויים נשמרים במכשיר גם בלי חיבור. כשהאינטרנט חוזר, הם נשלחים לענן. |
-| **More than three steps:** Give me a safe, step-by-step plan to rotate API keys in production without downtime. | **Excerpt:** 1. Inventory every use: services, cron jobs, CI, webhooks, and partner integrations. Note where each secret is stored and how services load it.<br>2. Confirm dual-key support; otherwise plan a cutover window.<br>3. Generate a least-privilege key and keep the old one active.<br>4. Store the new key as a new secret version.<br>5. Update verifiers first, then roll out clients gradually, including workers and scheduled jobs.<br>…<br>8. Confirm the old key is idle for a set window before revoking it.<br>9. Disable it before deleting if the provider allows it. | 1. Inventory every key user and confirm both keys can be active together.<br>2. Create and store the new least-privilege key; keep the old one active.<br>3. Switch verifiers, then move workloads in batches.<br>4. Verify all workloads and errors; keep rollback available.<br>5. Revoke the old key only after no use remains. |
-| **Explicit detail request:** Explain in detail how a database index works. Use an example and include the trade-off. | **Excerpt:** With no index on email, the database runs a sequential scan. It reads every page and checks every row. That's O(n): 10 million comparisons to return one row.<br><br>An index is a separate structure holding sorted column values and row locations. Most indexes are B-trees; with 10 million rows, the tree is often only 3–4 levels deep. A lookup follows those levels to the matching row, roughly O(log n) instead of O(n).<br><br>Indexes also help with range queries and sorting. The trade-off is extra storage and slower writes because each change may require an index update. … | An index is a sorted list that points to table rows.<br><br>• **How:** The database searches it in a few steps instead of checking every row.<br>• **Example:** An index on `email` quickly finds `dana@example.com`.<br>• **Trade-off:** It uses extra storage and makes writes slower. |
+**GitHub Copilot CLI**
 
-## Use the skill
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.copilot/skills/tachles
+```
 
-Place this folder in an Agent Skills location supported by your AI tool. The
-exact installation path and activation behavior depend on the tool. `SKILL.md`
-contains the instructions; `evals/evals.json` contains prompts for checking
-brevity, requested detail, multiple steps, language matching, and important
-caveats.
+In an open session, run `/skills reload`.
 
-### Slash command
+**Claude Code**
 
-The skill is portable; slash commands depend on each AI tool, so `/tachles`
-uses a small adapter where needed:
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.claude/skills/tachles
+```
 
-- **GitHub Copilot CLI:** Install in `~/.copilot/skills/tachles-ai/`, then use
-  `/tachles`. Run `/skills reload` in an open session to refresh it.
-- **Claude Code:** Install in `~/.claude/skills/tachles-ai/`, then use
-  `/tachles`.
-- **OpenCode:** Install in `~/.config/opencode/skills/tachles-ai/` and copy
-  `opencode/commands/tachles.md` to `~/.config/opencode/commands/tachles.md`.
-  Restart OpenCode, then use `/tachles`.
+If `/tachles` doesn't appear in an open session, restart Claude Code.
+
+**OpenCode**
+
+OpenCode needs a small command file for `/tachles`:
+
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.config/opencode/skills/tachles
+mkdir -p ~/.config/opencode/commands
+cp ~/.config/opencode/skills/tachles/opencode/commands/tachles.md ~/.config/opencode/commands/
+```
+
+Restart OpenCode.
+
+**Upgrading?** If you have an older `tachles-ai` skill folder, delete it so the
+skill isn't installed twice.
+
+## Use
+
+Type `/tachles` before your question:
+
+```text
+/tachles What does a cache do?
+```
+
+You can also just ask for it: "give me the gist", "just the point", "תכלס",
+"בקצרה", or "בלי חפירות".
+
+## More examples
+
+These comparisons are illustrative, not measured results.
+
+### What does a cache do?
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| A cache is a temporary storage layer that keeps copies of frequently used data somewhere faster to access than the original source. When the data is requested again, the system can return the cached copy instead of repeating a slow database query or network request. The main downside is that cached data can become outdated if the original changes. | A cache keeps copies of frequently used data nearby so it loads faster. The catch is that a copy can be out of date if the original changes. |
+
+### Explain this bug to a product manager
+
+> Checkout crashed when the optional apartment number was blank. The backend
+> expected a value. We changed validation to allow a blank field.
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| Customers who left the apartment number blank during checkout experienced a crash. Although the field was marked as optional, the backend was still written to expect a value, so it couldn't handle an empty one. We've updated the validation rules to accept a blank apartment number, which means customers can now leave that field empty when they check out. | Checkout crashed when customers left the optional apartment number blank, because our system still expected a value. We fixed that, so they can now leave it blank. |
+
+### Should I use PostgreSQL or MongoDB for a small online store?
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| Both can work well for an online store. PostgreSQL is a relational database, which suits structured, connected data such as customers, orders, and products. MongoDB stores flexible documents, which can help when records vary a lot in structure.<br><br>For a small store, I'd generally recommend PostgreSQL, because orders, customers, and products are closely related. MongoDB could be worth considering if most of your data is made up of varied documents that rarely need to be joined. | Use PostgreSQL. Customers, orders, and products are closely connected, and that's what it handles well. Consider MongoDB only if most of your data is varied documents that you rarely need to join. |
+
+### במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. תסביר את זה למשתמש.
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| גם כשאין לך חיבור לאינטרנט, השינויים שביצעת במערכת נשמרים במכשיר שלך. לאחר שהחיבור לאינטרנט חוזר, השינויים שנשמרו במכשיר נשלחים לענן. | השינויים נשמרים במכשיר גם בלי אינטרנט. כשהחיבור חוזר, הם נשלחים לענן. |
+
+### Explain in detail how a database index works. Use an example and include the trade-off.
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| A database index is a separate data structure that helps the database locate rows without scanning the entire table. Indexes come in several types, but B-trees are a common default. A B-tree stores the indexed values in sorted order across a hierarchy of pages.<br><br>For example, suppose a `users` table has an index on `email`, and you search for `dana@example.com`. Without the index, the database may need to check every row. With it, the database starts at the root page, compares the email with the ranges stored there, and follows the matching branch. It repeats this at each level until it reaches a leaf page, where the entry points to the row in the table.<br><br>The trade-off is that indexes take up storage and add work to inserts, deletes, and updates that affect indexed data. They also tend to help most when a query matches a small share of the rows. If it matches many, the database may choose to scan the table instead. | An index is a separate structure that helps the database find rows without reading the whole table. A common type is a B-tree, which keeps values in order.<br><br>**Example:** To find `dana@example.com` in a B-tree index on `email`, the database starts at the top. At each level, it follows the branch whose range could contain that email and skips the rest. The final entry points to the row.<br><br>**Trade-off:** The index uses storage, and writes that affect it take extra work. It pays off most when a query matches a small share of the rows. |
+
+### Give me a safe plan to rotate an API key in production without downtime.
+
+| Normal agent | ⚡ Tachles AI |
+|---|---|
+| To rotate an API key without downtime, both keys need to be valid during the transition.<br><br>1. Identify every service, scheduled job, and integration that uses the current key.<br>2. Confirm that your provider supports two active keys. If it doesn't, plan a short maintenance window, because a zero-downtime switch may not be possible.<br>3. Generate a new key with the same permissions the services need, and leave the old key active.<br>4. Store the new key in your secrets manager, and keep the old version available for rollback.<br>5. Update your services gradually, starting with a small group.<br>6. Monitor authentication errors, and switch back to the old key if problems appear.<br>7. Check usage logs to confirm that nothing is still using the old key, including infrequent jobs.<br>8. Revoke the old key. | Keep both keys active until everything uses the new one.<br><br>1. List everything that uses the key, including scheduled jobs.<br>2. Check that two keys can be active at once. If not, plan for a short outage.<br>3. Create the new key with the same access and store it securely.<br>4. Switch services gradually and watch for login errors. If something breaks, go back to the old key.<br>5. Revoke the old key only when the logs show nothing uses it. |
 
 ## Files
 
-```text
-tachles-ai/
-├── README.md
-├── SKILL.md
-├── opencode/
-│   └── commands/
-│       └── tachles.md
-└── evals/
-    └── evals.json
-```
+- `SKILL.md`: the instructions your AI assistant follows.
+- `opencode/commands/tachles.md`: the `/tachles` command for OpenCode.
+- `evals/evals.json`: prompts and checks for testing the skill.

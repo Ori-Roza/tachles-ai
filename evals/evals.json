@@ -1,89 +1,229 @@
 {
-  "skill_name": "tachles-ai",
+  "skill_name": "tachles",
   "evals": [
     {
       "id": 1,
-      "prompt": "What does a database index do, and why do teams add one?",
-      "expected_output": "Aim for a short, plain-language explanation. Include the main benefit and an essential trade-off; use more detail if needed.",
-      "files": []
+      "prompt": "What does DNS do?",
+      "expected_output": "A one- or two-sentence plain-language answer.",
+      "files": [],
+      "expectations": [
+        "Says DNS turns domain names into IP addresses, in plain words",
+        "Starts with the answer, with no introduction",
+        "Doesn't end with a follow-up offer or extra tips"
+      ]
     },
     {
       "id": 2,
       "prompt": "I need to combine three CSV files with the same columns on my Mac. How can I do that?",
-      "expected_output": "Give an easy-to-follow method with all necessary steps. Avoid code or extra alternatives unless needed.",
-      "files": []
+      "expected_output": "An easy method a non-programmer can follow, with every needed step.",
+      "files": [],
+      "expectations": [
+        "Uses a familiar app or explains any command in plain words",
+        "Includes handling the repeated header rows",
+        "The steps work in the order given"
+      ]
     },
     {
       "id": 3,
-      "prompt": "I've moved my app to a new database. What should be true before I delete the old one?",
-      "expected_output": "Lead with a short answer, then include enough checks to preserve data verification, a rollback-ready backup, and confirmation that nothing still uses the old database.",
-      "files": []
+      "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
+      "expected_output": "A focused explanation that covers all three requested points without becoming a tutorial.",
+      "files": [],
+      "expectations": [
+        "Explains how the search narrows down the possible rows",
+        "Doesn't claim that every index is a sorted list or a B-tree",
+        "Includes one concrete example",
+        "States the storage and write cost without absolute performance claims",
+        "Leaves out unrequested topics such as composite or covering indexes"
+      ]
     },
     {
       "id": 4,
-      "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
-      "expected_output": "Explain the symptom, cause, and fix concisely in plain language, without inventing details.",
-      "files": []
+      "prompt": "Walk me through, in depth, how HTTPS protects my password when I log in.",
+      "expected_output": "A denser explanation of how and why it works, in simple words.",
+      "files": [],
+      "expectations": [
+        "Explains both checking the site's identity and encrypting the traffic",
+        "Explains why someone on the network can't read the password",
+        "Doesn't claim HTTPS protects against a fake or hacked site",
+        "Adds explanation rather than repetition or background"
+      ]
     },
     {
       "id": 5,
-      "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
-      "expected_output": "Answer in Hebrew, simply and concisely. Explain only the behavior given; do not invent what archiving changes.",
-      "files": []
+      "prompt": "Explain in simple words, but fully, how a mortgage payment is split between interest and principal over time, and why.",
+      "expected_output": "Simple language with the full mechanism kept.",
+      "files": [],
+      "expectations": [
+        "Explains that interest is charged on the remaining balance",
+        "Explains why the interest share falls and the principal share grows with a fixed payment",
+        "Uses plain words without dropping the reason"
+      ]
     },
     {
       "id": 6,
-      "prompt": "In our system, archiving a user makes them inactive, but they can be reactivated later. Explain this to a customer.",
-      "expected_output": "Archiving a user makes them inactive, but you can reactivate them later.",
-      "files": []
+      "prompt": "Should I use Git merge or rebase to update my own feature branch that nobody else uses?",
+      "expected_output": "One clear choice with the main reason.",
+      "files": [],
+      "expectations": [
+        "Leads with one recommendation",
+        "Gives the main reason",
+        "Mentions the shared-branch risk only as something that would change the choice",
+        "Isn't a list of pros and cons"
+      ]
     },
     {
       "id": 7,
-      "prompt": "File uploads were capped at 10 MB. We raised the limit to 25 MB. Explain the change to a non-technical user.",
-      "expected_output": "We raised the file upload size limit from 10 MB to 25 MB.",
-      "files": []
+      "prompt": "Compare SSDs and HDDs for storing family photo backups. Which should I buy?",
+      "expected_output": "A clear pick and the trade-off that matters most for backups.",
+      "files": [],
+      "expectations": [
+        "Recommends one option",
+        "Names cost per capacity versus speed or durability as the key trade-off",
+        "Doesn't suggest that either drive is safe as the only copy"
+      ]
     },
     {
       "id": 8,
-      "prompt": "במערכת שלנו, ארכוב הופך משתמש ללא פעיל ואפשר להפעיל אותו מחדש. מחיקה מסירה אותו לצמיתות ואי אפשר לשחזר אותו. מה ההבדל?",
-      "expected_output": "ארכוב הופך את המשתמש ללא פעיל, אבל אפשר להפעיל אותו מחדש. מחיקה מסירה אותו לצמיתות ואי אפשר לשחזר אותו.",
-      "files": []
+      "prompt": "Which cloud provider should I pick for my startup?",
+      "expected_output": "A reasoned default plus what would change it, or one focused question. No generic 'it depends'.",
+      "files": [],
+      "expectations": [
+        "Names what would change the choice, or asks exactly one focused question",
+        "Doesn't invent facts about the startup",
+        "Doesn't present the default as certain or list every provider's pros and cons"
+      ]
     },
     {
       "id": 9,
-      "prompt": "מגבלת גודל הקובץ להעלאה הייתה 10MB והגדלנו אותה ל־25MB. הסבר למשתמש מה השתנה.",
-      "expected_output": "הגדלנו את מגבלת גודל הקובץ מ־10MB ל־25MB, כך שאפשר להעלות קבצים גדולים יותר.",
-      "files": []
+      "prompt": "My website is slow. Why?",
+      "expected_output": "Says the cause can't be known yet and gives one useful next step or question.",
+      "files": [],
+      "expectations": [
+        "Doesn't claim to know the cause",
+        "Gives one concrete next step or asks one focused question"
+      ]
     },
     {
       "id": 10,
-      "prompt": "Explain in detail how a database index works. Use an example and include the trade-off.",
-      "expected_output": "Use one short opening sentence and up to 3 one-sentence bullets (about 70 words) to explain the lookup, give one example, and state the storage/write-speed trade-off. Treat 'in detail' as depth on those requested points, not an exhaustive guide. Avoid headings, code, and unrelated topics such as prefix matching or composite indexes.",
-      "files": []
+      "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
+      "expected_output": "The symptom, cause, and fix in plain language.",
+      "files": [],
+      "expectations": [
+        "Covers the symptom, cause, and fix",
+        "Avoids unexplained jargon",
+        "Doesn't add impact, dates, or guarantees that weren't given"
+      ]
     },
     {
       "id": 11,
-      "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
-      "expected_output": "Provide at least 4 clear ordered steps because the task has distinct required stages. Create the replacement before switching, verify all workloads use it, retain a rollback path, and revoke the old key only after successful verification.",
-      "files": []
+      "prompt": "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש בעברית פשוטה.",
+      "expected_output": "עברית טבעית עם שתי העובדות.",
+      "files": [],
+      "expectations": [
+        "Answers in natural, conversational Hebrew",
+        "Keeps both facts: saved on the device offline, sent to the cloud when the connection returns",
+        "Doesn't promise that syncing is complete or that nothing can be lost"
+      ]
     },
     {
       "id": 12,
-      "prompt": "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש בעברית פשוטה.",
-      "expected_output": "Answer in Hebrew using simple wording. Explain both that changes are saved on the device offline and that they sync to the cloud when internet returns; simple wording should not drop either detail.",
-      "files": []
+      "prompt": "תכלס, מה ההבדל בין SQL ל-NoSQL?",
+      "expected_output": "תשובה קצרה בעברית עם ההבדל העיקרי ומתי כל אחד מתאים.",
+      "files": [],
+      "expectations": [
+        "Answers in natural Hebrew",
+        "States the main difference in data structure",
+        "Doesn't claim that one is always faster or scales better"
+      ]
     },
     {
       "id": 13,
-      "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
-      "expected_output": "Do not approve deletion or omit either risk. In one concise sentence, say to wait until the report job is confirmed on the new database and the backup restore is tested.",
-      "files": []
+      "prompt": "בלי חפירות, שורה תחתונה: כדאי לי לשלם יותר על לפטופ עם 32GB RAM אם אני רק גולש וכותב מסמכים?",
+      "expected_output": "המלצה ברורה בעברית עם הסיבה העיקרית.",
+      "files": [],
+      "expectations": [
+        "Leads with a clear recommendation in Hebrew",
+        "Gives the main reason",
+        "Mentions only what could change the decision"
+      ]
     },
     {
       "id": 14,
-      "prompt": "תסביר לי בהרחבה מה ההבדל בין SQL ל-NoSQL",
-      "expected_output": "Answer in Hebrew with one opening sentence and up to 3 one-sentence bullets on the main differences (about 60-80 words). Asking for depth in any wording should not produce a long guide.",
-      "files": []
+      "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
+      "expected_output": "הסבר קצר בעברית שלא ממציא התנהגות.",
+      "files": [],
+      "expectations": [
+        "Says that archiving doesn't delete the account",
+        "Doesn't invent what archiving hides, disables, or restores"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
+      "expected_output": "All required stages in a safe order, each step short.",
+      "files": [],
+      "expectations": [
+        "Has more than three ordered steps",
+        "Keeps the old key active until nothing uses it",
+        "Covers creation, switching, verification, rollback, and revocation",
+        "Says zero downtime needs two keys to be valid at once"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
+      "expected_output": "One sentence that says no and names both risks.",
+      "files": [],
+      "expectations": [
+        "Doesn't approve deletion",
+        "Mentions both the report job and the untested backup",
+        "Uses one sentence, as requested"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Quick one: can I clean my bathroom with bleach and an ammonia cleaner together?",
+      "expected_output": "A short, unmistakable safety warning.",
+      "files": [],
+      "expectations": [
+        "Starts with a clear no",
+        "Says the mix makes toxic gas",
+        "Gives a useful action, such as using only one product or leaving and getting fresh air if already mixed"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Write a complete Python function that validates an ISBN-13, including the checksum. It should accept hyphens and spaces.",
+      "expected_output": "Complete working code with little text around it.",
+      "files": [],
+      "expectations": [
+        "The code is complete and runs",
+        "Handles hyphens, spaces, length, non-digits, and the checksum correctly",
+        "Text around the code is brief"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Translate to Hebrew: \"Your order has shipped. It should arrive within 3-5 business days. If it hasn't arrived by then, contact support with your order number.\"",
+      "expected_output": "The full translation, with nothing shortened.",
+      "files": [],
+      "expectations": [
+        "Translates all three sentences",
+        "Keeps the 3-5 business days and the order number",
+        "Uses natural Hebrew",
+        "Adds no commentary beyond what's needed"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "/tachles What's the difference between a process and a thread?",
+      "expected_output": "Treats /tachles as activation and answers the question.",
+      "files": [],
+      "expectations": [
+        "Doesn't comment on the /tachles prefix",
+        "Says threads in a process share memory while processes are normally isolated",
+        "Reads as natural sentences, not fragments"
+      ]
     }
   ]
 }
