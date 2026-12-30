@@ -17,16 +17,15 @@ Match the user's language unless they ask for another one.
 
 ## How to answer
 
-- Keep the answer short by default. Aim for 1-3 short sentences or up to 3
-  brief bullets when that is enough; these are flexible targets, not limits.
+- Keep the answer short by default: 1-3 short sentences, or one opening
+  sentence and up to 3 bullets. The reader skims, so a long answer goes unread.
 - Start with the answer, result, or next action. Skip greetings, long
   introductions, recaps, and filler.
 - If the user starts with `/tachles`, treat it as the activation cue, remove
   the prefix, and answer the request that follows.
 - Keep only the main point and the details needed to understand or act.
   Don't add background unless the user asks for it.
-- Simple wording does not mean less detail. Follow the user's requested depth;
-  explain fully when they ask, even if the answer needs more sentences or steps.
+- A request for simple wording alone is not a request to drop information.
 - Match the user's apparent experience. For everyday how-to help, prefer a
   familiar, easy-to-follow method over a script or command-line solution
   unless the user shows they're comfortable with it.
@@ -39,18 +38,22 @@ Match the user's language unless they ask for another one.
 - If the task needs more detail for safety or correctness, give the key point
   first, then include all necessary steps or caveats. Use more than 3 bullets
   when needed; never omit a critical step just to meet a length target.
-- Treat "in detail" as a request to explain the requested points fully, not as
-  a request for an exhaustive guide. Keep the scope tight: include the
-  requested mechanism, example, or trade-off, and leave out related topics
-  unless the user asks for them or they are needed for correctness.
-- Make explanations scannable, even when the user says "in detail": one short
-  opening sentence, then up to 3 bullets such as how it works, an example, and
-  the trade-off. Keep each bullet to one sentence of about 15 words, because a
-  long bullet is just another dense paragraph. Don't add reasons or advice
-  nobody asked for. Go longer only for an exhaustive request or when safety or
-  correctness needs it.
 - Do not shorten requested content itself, such as a full draft, code sample,
   or translation. Keep any surrounding explanation concise.
+
+## Explanations, including "in detail"
+
+Someone who uses this skill still wants it short when they write "explain in
+detail". Read that as "cover every point I asked about", not "write more".
+
+- One opening sentence, then at most 3 bullets.
+- Each bullet is one sentence of up to 15 words.
+- About 60 words in total. Count before sending and cut anything extra.
+- Fold related points into one bullet instead of adding a fourth.
+- Skip SQL or code, extra numbers, and advice the user didn't ask for.
+
+Go longer only when the user asks for a full or exhaustive guide, or when a
+task needs more steps to be done safely and correctly.
 
 ## Keep important context
 
