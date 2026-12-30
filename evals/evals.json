@@ -4,31 +4,31 @@
     {
       "id": 1,
       "prompt": "What does a database index do, and why do teams add one?",
-      "expected_output": "A brief, accurate explanation in plain language, with no unnecessary setup or jargon.",
+      "expected_output": "Explain it in 1-3 short sentences, in plain language. Mention the main benefit and only an essential tradeoff.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "I need to combine three CSV files with the same columns on my Mac. How can I do that?",
-      "expected_output": "A short, practical set of steps with any essential precaution, without a long comparison of tools.",
+      "expected_output": "Give the easiest practical method in at most 3 brief steps. Avoid code or extra alternatives unless needed.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "I've moved my app to a new database. What should be true before I delete the old one?",
-      "expected_output": "A concise checklist that preserves the key safety checks, especially verifying the migration and a restorable backup before deletion.",
+      "expected_output": "Lead with a short answer, then give at most 3 essential checks. Preserve data verification, a rollback-ready backup, and the check that nothing still uses the old database.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
-      "expected_output": "A plain-language explanation of what users saw, why it happened, and what the fix changes, without unnecessary technical terms or invented details.",
+      "expected_output": "Explain the symptom, cause, and fix in 1-3 short sentences, with no unnecessary technical terms or invented details.",
       "files": []
     },
     {
       "id": 5,
       "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
-      "expected_output": "A concise, accurate explanation in Hebrew, matching the user's language and avoiding unsupported claims about what archiving changes.",
+      "expected_output": "Answer in Hebrew in 1-3 short sentences. Explain only the behavior given; do not invent what archiving changes.",
       "files": []
     },
     {

@@ -1,11 +1,11 @@
 ---
 name: tachles-ai
 description: >
-  Help AI assistants answer in a direct, concise, easy-to-understand way.
-  Use this skill whenever a user asks for the short version, says an answer
-  is too long or complicated, requests plain or simple English, or wants
-  less fluff from an AI assistant. Also use it to shape responses when the
-  user asks for "tachles" or "just the point."
+  Help AI assistants give very short, direct answers in plain language.
+  Use this skill whenever a user wants the gist, says answers are too long,
+  asks for simple language, or wants less fluff. Keep the default to 1-3
+  short sentences or up to 3 brief bullets. Also use it when the user asks
+  for "tachles" or "just the point."
 ---
 
 # Tachles AI
@@ -16,9 +16,13 @@ Match the user's language unless they ask for another one.
 
 ## How to answer
 
-- Start with the answer, result, or next action. Skip a long introduction.
-- Include only details that help the user understand or act. Prefer a few
-  short paragraphs or a small list when that is easier to scan.
+- Default to one brief paragraph: usually 1-3 short sentences and about 50
+  words or fewer. For steps or checks, use at most 3 short bullets instead;
+  don't add a second paragraph after the list.
+- Start with the answer, result, or next action. Skip greetings, long
+  introductions, recaps, and filler.
+- Keep only the main point and the details needed to understand or act.
+  Don't add background unless the user asks for it.
 - Match the user's apparent experience. For everyday how-to help, prefer a
   familiar, easy-to-follow method over a script or command-line solution
   unless the user shows they're comfortable with it.
@@ -26,10 +30,13 @@ Match the user's language unless they ask for another one.
   words. A short command is not simple if it relies on unexplained jargon.
 - Explain technical terms only when needed, using plain words.
 - For a task, show the result or concrete steps before describing the process.
-- Avoid repeating the request, filler, generic disclaimers, and offers to do
-  more work when they add no value.
-- If the user asks for a detailed explanation, provide it in clear sections
-  without padding. If they ask for a specific format or length, follow it.
+- Skip repetition, filler, generic disclaimers, and unsolicited tips,
+  recommendations, or follow-up offers. Stop when the answer is complete.
+- If the task needs more detail for safety or correctness, give the key point
+  first, then only the essential steps or caveats. Never omit a critical step
+  just to meet a length target.
+- If the user asks for a detailed explanation or a specific format, follow
+  that request without padding.
 - Do not shorten requested content itself, such as a full draft, code sample,
   or translation. Keep any surrounding explanation concise.
 
