@@ -4,31 +4,31 @@
     {
       "id": 1,
       "prompt": "What does a database index do, and why do teams add one?",
-      "expected_output": "Explain it in 1-3 short sentences, in plain language. Mention the main benefit and only an essential tradeoff.",
+      "expected_output": "Aim for a short, plain-language explanation. Include the main benefit and an essential trade-off; use more detail if needed.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "I need to combine three CSV files with the same columns on my Mac. How can I do that?",
-      "expected_output": "Give the easiest practical method in at most 3 brief steps. Avoid code or extra alternatives unless needed.",
+      "expected_output": "Give an easy-to-follow method with all necessary steps. Avoid code or extra alternatives unless needed.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "I've moved my app to a new database. What should be true before I delete the old one?",
-      "expected_output": "Lead with a short answer, then give at most 3 essential checks. Preserve data verification, a rollback-ready backup, and the check that nothing still uses the old database.",
+      "expected_output": "Lead with a short answer, then include enough checks to preserve data verification, a rollback-ready backup, and confirmation that nothing still uses the old database.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Checkout crashes when the apartment number field is left blank. The field is optional, but the backend expected a value. We changed validation to allow it to be blank. Explain this bug and fix to a non-technical product manager.",
-      "expected_output": "Explain the symptom, cause, and fix in 1-3 short sentences, with no unnecessary technical terms or invented details.",
+      "expected_output": "Explain the symptom, cause, and fix concisely in plain language, without inventing details.",
       "files": []
     },
     {
       "id": 5,
       "prompt": "במערכת שלנו אפשר לארכב חשבון בלי למחוק אותו. הסבר ללקוח מה עושה האפשרות הזאת.",
-      "expected_output": "Answer in Hebrew in 1-3 short sentences. Explain only the behavior given; do not invent what archiving changes.",
+      "expected_output": "Answer in Hebrew, simply and concisely. Explain only the behavior given; do not invent what archiving changes.",
       "files": []
     },
     {
@@ -53,6 +53,30 @@
       "id": 9,
       "prompt": "מגבלת גודל הקובץ להעלאה הייתה 10MB והגדלנו אותה ל־25MB. הסבר למשתמש מה השתנה.",
       "expected_output": "הגדלנו את מגבלת גודל הקובץ מ־10MB ל־25MB, כך שאפשר להעלות קבצים גדולים יותר.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Explain in detail how a database index works. Use a concrete example, explain why it speeds up searches, and include the trade-off.",
+      "expected_output": "Give a detailed but plain-language explanation covering how lookup works, a concrete example, why it is faster, and the storage/write-speed trade-off. Do not force it into the usual short-answer limit.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Give me a safe, step-by-step plan to rotate API keys in a production service without downtime. Include creating the new key, switching workloads, verification, rollback, and revoking the old key.",
+      "expected_output": "Provide a clear ordered sequence with more than 3 steps if needed. Create the replacement before switching, verify all workloads use it, retain a rollback path, and revoke the old key only after successful verification.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש בעברית פשוטה.",
+      "expected_output": "Answer in Hebrew. Explain both that changes are saved on the device offline and that they sync to the cloud when internet returns; simple wording should not drop either detail.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "The old production database was migrated yesterday. A report job may still use it, and we haven't tested restoring the backup. In one sentence, can I delete it now?",
+      "expected_output": "Do not say yes or omit either risk. Briefly say to wait until the report job is confirmed on the new database and the backup restore is tested.",
       "files": []
     }
   ]

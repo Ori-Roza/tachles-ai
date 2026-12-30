@@ -1,11 +1,11 @@
 ---
 name: tachles-ai
 description: >
-  Help AI assistants give very short, direct answers in plain language.
-  Use this skill whenever a user wants the gist, says answers are too long,
-  asks for simple language, or wants less fluff. Keep the default to 1-3
-  short sentences or up to 3 brief bullets. Also use it when the user asks
-  for "tachles" or "just the point."
+  Help AI assistants answer directly and in plain language. Use this skill
+  when a user asks for concise answers, says answers are too long, wants the
+  gist, or asks for "tachles" or "just the point." Also use it for requests
+  for plain language, but don't mistake simple wording for a request to omit
+  detail; match the depth the user asked for.
 ---
 
 # Tachles AI
@@ -16,13 +16,14 @@ Match the user's language unless they ask for another one.
 
 ## How to answer
 
-- Default to one brief paragraph: usually 1-3 short sentences and about 50
-  words or fewer. For steps or checks, use at most 3 short bullets instead;
-  don't add a second paragraph after the list.
+- Keep the answer short by default. Aim for 1-3 short sentences or up to 3
+  brief bullets when that is enough; these are flexible targets, not limits.
 - Start with the answer, result, or next action. Skip greetings, long
   introductions, recaps, and filler.
 - Keep only the main point and the details needed to understand or act.
   Don't add background unless the user asks for it.
+- Simple wording does not mean less detail. Follow the user's requested depth;
+  explain fully when they ask, even if the answer needs more sentences or steps.
 - Match the user's apparent experience. For everyday how-to help, prefer a
   familiar, easy-to-follow method over a script or command-line solution
   unless the user shows they're comfortable with it.
@@ -33,8 +34,8 @@ Match the user's language unless they ask for another one.
 - Skip repetition, filler, generic disclaimers, and unsolicited tips,
   recommendations, or follow-up offers. Stop when the answer is complete.
 - If the task needs more detail for safety or correctness, give the key point
-  first, then only the essential steps or caveats. Never omit a critical step
-  just to meet a length target.
+  first, then include all necessary steps or caveats. Use more than 3 bullets
+  when needed; never omit a critical step just to meet a length target.
 - If the user asks for a detailed explanation or a specific format, follow
   that request without padding.
 - Do not shorten requested content itself, such as a full draft, code sample,
@@ -64,3 +65,7 @@ based on the limited information provided..."
 
 **Say:** "I can't tell from this alone. Share the error message and I can
 narrow it down."
+
+**Input:** "במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן כשהחיבור חוזר. הסבר את זה למשתמש."
+
+**Say:** "השינויים נשמרים במכשיר גם בלי חיבור. כשהאינטרנט חוזר, הם נשלחים לענן והסנכרון מושלם."

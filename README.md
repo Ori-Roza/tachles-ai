@@ -3,19 +3,21 @@
 **Short answers. Simple words. The point first.**
 
 Tachles AI is an Agent Skill for people who want useful answers without long
-explanations. It aims for **1–3 short sentences or up to 3 brief bullets**,
-while keeping details that matter for safety and correctness.
+explanations. It aims for **1–3 short sentences or up to 3 brief bullets**
+when that is enough. Those are flexible targets, not limits: it keeps the
+detail needed for the user's request, safety, and correctness.
 
 ## What it does
 
 - Leads with the answer or next action.
 - Uses plain language and matches the user's language.
+- Simplifies wording without assuming the user wants less detail.
 - Skips introductions, repetition, tangents, and unsolicited advice.
-- Keeps essential steps and caveats; expands when the user asks for detail.
+- Keeps essential steps and caveats; expands when asked or needed.
 
 ## Examples
 
-All examples below are in English.
+Most examples below are in English. One is in Hebrew to show language matching.
 
 ### Quick explanation
 
@@ -31,6 +33,14 @@ reactivated later. Explain this to a customer.
 
 **Tachles AI:** Archiving makes the user inactive, but you can reactivate them
 later.
+
+### Hebrew response
+
+**Input:** במערכת שלנו, שינויים נשמרים במכשיר גם בלי אינטרנט ונשלחים לענן
+כשהחיבור חוזר. הסבר את זה למשתמש.
+
+**Tachles AI:** השינויים נשמרים במכשיר גם בלי חיבור. כשהאינטרנט חוזר, הם
+נשלחים לענן והסנכרון מושלם.
 
 ### Bug explanation
 
@@ -65,13 +75,18 @@ delete the old one?
 
 ### When the user asks for detail
 
-**Input:** Explain how a database index works, with an example.
+**Input:** Explain in detail how a database index works. Use an example and
+include the trade-off.
 
 **Tachles AI:**
-- An index is like the index at the back of a book: it helps you find a topic
-  without reading every page.
-- A database uses it to find matching rows without scanning the whole table.
-- This speeds up lookups, but indexes use storage and can slow down writes.
+- An index is a separate lookup structure, like the index at the back of a
+  book.
+- Imagine a table with a million customers. Without an index on email, the
+  database may need to check many rows to find one address.
+- With an email index, it can look up the address and go straight to the
+  matching row instead of scanning the whole table.
+- The trade-off: indexes use storage and can make writes slower because the
+  database must update the index too.
 
 ## Use the skill
 
