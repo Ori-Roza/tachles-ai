@@ -1,9 +1,23 @@
-# Tachles AI
+# ⚡ Tachles AI
 
 **Short answers. Simple words. The point first.**
 
-Tachles AI is an Agent Skill for impatient people. It makes your AI assistant
-answer in plain language you can understand right away.
+An Agent Skill for people who want AI to get to the point. Ask for a short answer naturally or type `/tachles`. Get the essential information first, without losing the steps and warnings that matter.
+
+Tachles (תכלס) means “to the point.”
+
+[![GitHub stars](https://img.shields.io/github/stars/Ori-Roza/tachles-ai?style=flat)](https://github.com/Ori-Roza/tachles-ai/stargazers)
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill-5865F2)](SKILL.md)
+
+**55% fewer words** (120 → 54 on average) in a small held-out benchmark on two models. No statistically significant change in quality pass rate was detected; completeness decreased slightly. [Results and limitations](#benchmark).
+
+**Works with:** [Claude Code](#claude-code) · [OpenCode](#opencode) · [GitHub Copilot CLI](#github-copilot-cli) (documented installation paths; see benchmark limits).
+
+[Quick start](#install) · [Examples](#more-examples) · [Benchmark](#benchmark) · [Contribute](CONTRIBUTING.md)
+
+## See the difference
+
+The following examples are illustrative, not measured benchmark outputs.
 
 ### Can I leave my phone charging overnight?
 
@@ -17,8 +31,6 @@ answer in plain language you can understand right away.
 |---|---|
 | You can combine them in Terminal with a command, or open them in Numbers or Excel and copy the rows into one sheet. When copying, leave out the repeated header rows, then export the combined sheet as a CSV. | Open the first file in Numbers. Copy the data rows from the other two, without their headers, and paste them below the first file's rows. Choose **File > Export To > CSV**. |
 
-[Install](#install) · [More examples](#more-examples)
-
 ## What it does
 
 - Starts with the answer.
@@ -26,6 +38,61 @@ answer in plain language you can understand right away.
 - Makes a clear recommendation when you ask for one.
 - Explains more when you ask for detail, without padding.
 - Keeps the steps and warnings that matter.
+
+## Install
+
+The project is called `tachles-ai`, but the skill folder must be named
+`tachles` to match the skill's name. These commands install it for your user. They assume Git and a shell with Unix-style paths.
+
+### GitHub Copilot CLI
+
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.copilot/skills/tachles
+```
+
+In an open session, run `/skills reload`.
+
+### Claude Code
+
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.claude/skills/tachles
+```
+
+If `/tachles` doesn't appear in an open session, restart Claude Code.
+
+### OpenCode
+
+OpenCode needs a small command file for `/tachles`:
+
+```bash
+git clone https://github.com/Ori-Roza/tachles-ai.git ~/.config/opencode/skills/tachles
+mkdir -p ~/.config/opencode/commands
+cp ~/.config/opencode/skills/tachles/opencode/commands/tachles.md ~/.config/opencode/commands/
+```
+
+Restart OpenCode.
+
+**Updating?** Run `git pull --ff-only` in the installed `tachles` directory, then reload or restart your agent. For OpenCode, copy the command file again using the command above.
+
+If you have an older `tachles-ai` skill folder, inspect it for local changes and remove or move it out of the skills directory so the skill isn't installed twice.
+
+**Uninstall:** Move the installed `tachles` folder out of your agent's skills directory. For OpenCode, also remove the copied `tachles.md` command if it belongs to this project. Reload or restart the agent.
+
+
+## Use
+
+Type `/tachles` before your question:
+
+```text
+/tachles What does a cache do?
+```
+
+You can also just ask for it: "give me the gist", "just the point", "תכלס",
+"בקצרה", or "בלי חפירות".
+
+## Why not just say “be concise”?
+
+Tachles is a reusable set of response instructions, not a new model. It puts correctness, explicit requests and necessary context ahead of brevity. It is intended for on-demand use: ask for detail whenever you need it. Automatic activation can vary by model and client; use `/tachles` for explicit activation.
 
 ## Benchmark
 
@@ -44,53 +111,6 @@ Details: [evals/METHODOLOGY.md](evals/METHODOLOGY.md). Differences are
 - The prompts are diverse, hand-written, in English and Hebrew. They are not a representative sample of real usage.
 - This version was not compared directly with the previous version, and its automatic activation was not re-measured. The previous version's activation on unseen prompts: gpt-6.1-sol 42/42, claude-opus-5.5 21/42, with no false activations seen in 84 negative prompts. Use `/tachles` for reliable activation.
 - Small samples and model judges. Style pass checks the skill's own rules, so it is not a measure of answer quality.
-
-## Install
-
-The project is called `tachles-ai`, but the skill folder must be named
-`tachles` to match the skill's name. These commands install it for your user.
-
-**GitHub Copilot CLI**
-
-```bash
-git clone https://github.com/Ori-Roza/tachles-ai.git ~/.copilot/skills/tachles
-```
-
-In an open session, run `/skills reload`.
-
-**Claude Code**
-
-```bash
-git clone https://github.com/Ori-Roza/tachles-ai.git ~/.claude/skills/tachles
-```
-
-If `/tachles` doesn't appear in an open session, restart Claude Code.
-
-**OpenCode**
-
-OpenCode needs a small command file for `/tachles`:
-
-```bash
-git clone https://github.com/Ori-Roza/tachles-ai.git ~/.config/opencode/skills/tachles
-mkdir -p ~/.config/opencode/commands
-cp ~/.config/opencode/skills/tachles/opencode/commands/tachles.md ~/.config/opencode/commands/
-```
-
-Restart OpenCode.
-
-**Upgrading?** If you have an older `tachles-ai` skill folder, delete it so the
-skill isn't installed twice.
-
-## Use
-
-Type `/tachles` before your question:
-
-```text
-/tachles What does a cache do?
-```
-
-You can also just ask for it: "give me the gist", "just the point", "תכלס",
-"בקצרה", or "בלי חפירות".
 
 ## More examples
 
@@ -142,3 +162,7 @@ These comparisons are illustrative, not measured results.
 - `evals/evals.json`: development prompts and checks.
 - `evals/bench/`: benchmark runner and the (now used) holdout set.
 - `evals/METHODOLOGY.md`: how the benchmark works.
+
+## Feedback and contributions
+
+Try Tachles on your own questions. If it helps, consider starring the repository so others can discover it. If it misses important details, fails to activate, or makes an answer harder to use, [open an issue](https://github.com/Ori-Roza/tachles-ai/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share a reproducible example without exposing private data.
