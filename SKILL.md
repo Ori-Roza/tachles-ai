@@ -7,6 +7,7 @@ description: >-
   "in simple words", or a complaint that answers are too long. Load it first,
   however easy the question is: a short answer of your own misses its rules.
   Skip it when such words are only the topic or the text to work on.
+license: MIT
 ---
 
 # Tachles AI

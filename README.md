@@ -7,6 +7,7 @@ An Agent Skill for people who want AI to get to the point. Ask for a short answe
 Tachles (תכלס) means “to the point.”
 
 [![GitHub stars](https://img.shields.io/github/stars/Ori-Roza/tachles-ai?style=flat)](https://github.com/Ori-Roza/tachles-ai/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-5865F2)](SKILL.md)
 
 **55% fewer words** (120 → 54 on average) in a small held-out benchmark on two models. No statistically significant change in quality pass rate was detected; completeness decreased slightly. [Results and limitations](#benchmark).
@@ -166,3 +167,7 @@ These comparisons are illustrative, not measured results.
 ## Feedback and contributions
 
 Try Tachles on your own questions. If it helps, consider starring the repository so others can discover it. If it misses important details, fails to activate, or makes an answer harder to use, [open an issue](https://github.com/Ori-Roza/tachles-ai/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share a reproducible example without exposing private data.
+
+## License
+
+[MIT](LICENSE).
