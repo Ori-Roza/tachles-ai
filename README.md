@@ -14,7 +14,19 @@ Tachles (תכלס) means “to the point.”
 
 **Works with:** [Claude Code](#claude-code) · [OpenCode](#opencode) · [GitHub Copilot CLI](#github-copilot-cli) (documented installation paths; see benchmark limits).
 
-[Quick start](#install) · [Examples](#more-examples) · [Benchmark](#benchmark) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-install) · [Examples](#more-examples) · [Benchmark](#benchmark) · [Contribute](CONTRIBUTING.md)
+
+## Quick install
+
+With Node.js and npm installed:
+
+```bash
+npx skills add Ori-Roza/tachles-ai
+```
+
+Select `tachles`, your agent and installation scope when prompted. Skill discovery (`--list`) and a global Claude Code installation were verified in an isolated environment on January 1, 2027 by the project's growth agent. Other installer targets and runtime activation were not verified in that test. The installer may send installation telemetry; review its prompts and documentation before proceeding.
+
+For manual installation, including the OpenCode slash command, see [Install](#install).
 
 ## See the difference
 
